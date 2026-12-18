@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Miffy Select｜我的訂單</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #E6E8EC 0%, #EFF1F4 45%, #F6F6F5 100%);
+      min-height: 100vh;
+      color: #2F3338;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 24px rgba(47, 51, 56, 0.05);
+    }
+    .cream-card {
+      background: rgba(250, 248, 245, 0.92);
+      border: 1px solid rgba(235, 231, 224, 0.9);
+    }
+    .tab-active {
+      background: #FFFFFF;
+      color: #2F3338;
+      box-shadow: 0 2px 10px rgba(47, 51, 56, 0.08);
+      font-weight: 600;
+    }
+    .filter-active {
+      background: #4A4E54;
+      color: #FFFFFF;
+      border-color: #4A4E54;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-12">
+  <div class="max-w-md mx-auto px-4 pt-5">
+
+    <!-- 頂部品牌區 -->
+    <header class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-3">
+        <!-- 極簡 Miffy Logo 頭像 -->
+        <div class="w-12 h-12 rounded-2xl cream-card flex items-center justify-center shadow-sm">
+          <svg width="30" height="36" viewBox="0 0 60 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Miffy">
+            <!-- 左耳 -->
+            <path d="M21 30C18.5 14 21 6 24.5 6C28 6 29.5 15 28 30" stroke="#4A4E54" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF"/>
+            <!-- 右耳 -->
+            <path d="M32 30C30.5 15 32 6 35.5 6C39 6 41.5 14 39 30" stroke="#4A4E54" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF"/>
+            <!-- 臉 -->
+            <ellipse cx="30" cy="46" rx="18.5" ry="15" fill="#FFFFFF" stroke="#4A4E54" stroke-width="3.2"/>
+            <!-- 眼睛 -->
+            <circle cx="22" cy="45" r="2.1" fill="#4A4E54"/>
+            <circle cx="38" cy="45" r="2.1" fill="#4A4E54"/>
+            <!-- 交叉嘴 -->
+            <path d="M27.3 50.5L32.7 54.5M32.7 50.5L27.3 54.5" stroke="#4A4E54" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-[11px] tracking-[0.18em] text-[#7A7F87] uppercase font-medium">Miffy Select</p>
+          <h1 class="text-xl font-bold tracking-tight text-[#2F3338]">我的訂單</h1>
+        </div>
+      </div>
+
+      <button id="refreshBtn" class="glass-card px-3.5 py-2 rounded-full text-xs font-medium text-[#4A4E54] flex items-center gap-1.5 active:scale-95 transition">
+        <svg id="refreshIcon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+          <polyline points="21 3 21 9 15 9"/>
+        </svg>
+        更新訂單
+      </button>
+    </header>
+
+    <!-- 歡迎語 -->
+    <p class="text-sm text-[#6B7078] mb-4 flex items-center gap-1.5">
+      <span>Chien，這裡是你的柔霧選物清單</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9 11C8 5.5 9 3 10.5 3C11.8 3 12.2 6 11.7 11M12.3 11C11.8 6 12.2 3 13.5 3C15 3 16 5.5 15 11" stroke="#7A7F87" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="12" cy="15.5" rx="6.5" ry="5" stroke="#7A7F87" stroke-width="1.6"/>
+        <path d="M10.7 16.5L13.3 18.5M13.3 16.5L10.7 18.5" stroke="#7A7F87" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </p>
+
+    <!-- 主分頁切換 -->
+    <nav class="glass-card p-1.5 rounded-full grid grid-cols-3 gap-1 mb-5">
+      <button data-tab="orders" class="main-tab tab-active py-2.5 rounded-full text-sm transition">我的訂單</button>
+      <button data-tab="instock" class="main-tab py-2.5 rounded-full text-sm text-[#6B7078] transition">現貨區</button>
+      <button data-tab="preorder" class="main-tab py-2.5 rounded-full text-sm text-[#6B7078] transition">預購區</button>
+    </nav>
+
+    <!-- 分頁 1：我的訂單 -->
+    <section id="tab-orders">
+      <!-- 已收定金卡片 -->
+      <div class="glass-card rounded-3xl p-5 mb-3 relative overflow-hidden">
+        <p class="text-xs text-[#7A7F87] mb-1">已收定金（累計登錄）</p>
+        <p id="statDeposit" class="text-3xl font-bold text-[#2F3338] tracking-tight">$0</p>
+        <p class="text-xs text-[#8D929A] mt-1">目前可用定金／購物金餘額 $0</p>
+        <!-- 角落淡色 Miffy 浮水印 -->
+        <svg class="absolute -right-2 -bottom-4 opacity-[0.07] pointer-events-none" width="96" height="112" viewBox="0 0 60 72" fill="none">
+          <path d="M21 30C18.5 14 21 6 24.5 6C28 6 29.5 15 28 30" stroke="#2F3338" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M32 30C30.5 15 32 6 35.5 6C39 6 41.5 14 39 30" stroke="#2F3338" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="30" cy="46" rx="18.5" ry="15" stroke="#2F3338" stroke-width="3.5"/>
+          <circle cx="22" cy="45" r="2.2" fill="#2F3338"/>
+          <circle cx="38" cy="45" r="2.2" fill="#2F3338"/>
+          <path d="M27.3 50.5L32.7 54.5M32.7 50.5L27.3 54.5" stroke="#2F3338" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- 雙欄統計 -->
+      <div class="grid grid-cols-2 gap-3 mb-5">
+        <div class="glass-card rounded-3xl p-4">
+          <p class="text-xs text-[#7A7F87] mb-1">進行中的商品</p>
+          <p id="statCount" class="text-3xl font-bold text-[#4A4E54]">0</p>
+          <p class="text-[11px] text-[#8D929A] mt-1">件可愛正在路上</p>
+        </div>
+        <div class="cream-card rounded-3xl p-4 shadow-sm">
+          <p class="text-xs text-[#7A7F87] mb-1">本次待匯款</p>
+          <p id="statDue" class="text-3xl font-bold text-[#4A4E54]">$0</p>
+          <p class="text-[11px] text-[#8D929A] mt-1">貨到付款／面交另列</p>
+        </div>
+      </div>
+
+      <!-- 狀態篩選膠囊 -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">
+        <button data-filter="all" class="filter-btn filter-active shrink-0 px-4 py-2 rounded-full text-xs font-medium border border-white/80 bg-white/70 transition">全部</button>
+        <button data-filter="preorder" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium border border-white/80 bg-white/70 text-[#5C6168] transition">預購商品</button>
+        <button data-filter="closing" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium border border-white/80 bg-white/70 text-[#5C6168] transition">待結單</button>
+        <button data-filter="unpaid" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium border border-white/80 bg-white/70 text-[#5C6168] transition">待付款</button>
+      </div>
+
+      <!-- 訂單列表容器 -->
+      <div id="orderList" class="space-y-3"></div>
+    </section>
+
+    <!-- 分頁 2：現貨區 -->
+    <section id="tab-instock" class="hidden">
+      <div class="grid grid-cols-2 gap-3" id="instockGrid"></div>
+    </section>
+
+    <!-- 分頁 3：預購區 -->
+    <section id="tab-preorder" class="hidden">
+      <div class="space-y-3" id="preorderList"></div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="text-center text-[11px] text-[#8D929A] mt-8">
+      <p>Miffy Select · 柔霧灰雛形展示版</p>
+    </footer>
+  </div>
+
+  <!-- 彈窗 Modal -->
+  <div id="modalBackdrop" class="fixed inset-0 bg-black/30 backdrop-blur-[2px] hidden items-end sm:items-center justify-center z-50 p-4">
+    <div class="bg-[#F9F9F8] w-full max-w-sm rounded-3xl p-5 shadow-xl relative">
+      <button id="closeModal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#EAECEF] text-[#4A4E54] flex items-center justify-center text-sm font-bold">✕</button>
+      <p id="modalTag" class="text-[11px] font-medium text-[#7A7F87] mb-1">登記預購</p>
+      <h3 id="modalTitle" class="text-base font-bold text-[#2F3338] mb-3 pr-8">商品名稱</h3>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-[#6B7078] mb-1">LINE 暱稱</label>
+          <input id="buyerName" type="text" placeholder="請輸入你的 LINE 名稱" class="w-full px-3.5 py-2.5 rounded-2xl border border-[#DFE2E6] bg-white text-sm focus:outline-none focus:border-[#4A4E54]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#6B7078] mb-1">數量</label>
+          <input id="buyerQty" type="number" min="1" value="1" class="w-full px-3.5 py-2.5 rounded-2xl border border-[#DFE2E6] bg-white text-sm focus:outline-none focus:border-[#4A4E54]" />
+        </div>
+        <button id="confirmOrderBtn" class="w-full py-3 rounded-2xl bg-[#4A4E54] text-white text-sm font-semibold active:scale-[0.98] transition">確認送出（模擬）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕提示 Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#2F3338] text-white text-xs px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition duration-300 z-50"></div>
+
+  <script>
+    const ordersData = [
+      { id: 1, date: "2026/12/19", name: "Miffy 柔霧灰毛絨吊飾", qty: 1, price: 480, deposit: 200, status: "待出貨", type: "instock", unpaid: false },
+      { id: 2, date: "2026/12/15", name: "Miffy 70週年陶瓷馬克杯（米白）", qty: 1, price: 650, deposit: 300, status: "預購中", type: "preorder", unpaid: false },
+      { id: 3, date: "2026/12/12", name: "Miffy 2015 Dream Tomica 復刻車", qty: 1, price: 520, deposit: 0, status: "待付款", type: "unpaid", unpaid: true },
+      { id: 4, date: "2026/12/10", name: "Miffy 二代鍵帽盲盒（單抽）", qty: 2, price: 290, deposit: 290, status: "待結單", type: "closing", unpaid: false },
+      { id: 5, date: "2026/12/05", name: "Miffy 透明壓克力鑰匙圈", qty: 1, price: 220, deposit: 109, status: "預購中", type: "preorder", unpaid: false },
+    ];
+
+    const instockData = [
+      { name: "Miffy 柔霧灰托特袋", price: 590, stock: 3, desc: "厚磅帆布｜A4 可放" },
+      { name: "Miffy 極簡刺繡老帽", price: 680, stock: 2, desc: "暖燕麥灰｜可調節" },
+      { name: "Miffy 小兔桌面收納盤", price: 420, stock: 5, desc: "霧面陶瓷｜首飾盤" },
+      { name: "Miffy 迷你吊飾（灰）", price: 360, stock: 4, desc: "全新含吊牌" },
+    ];
+
+    const preorderData = [
+      { name: "Miffy 冬天圍巾款大娃（25cm）", price: 980, deposit: 400, closeDate: "2026/12/28", eta: "2027/02 中旬" },
+      { name: "Miffy 玻璃吸管冷水杯（灰透）", price: 490, deposit: 200, closeDate: "2026/12/30", eta: "2027/01 下旬" },
+      { name: "Miffy 聯名護手霜禮盒（2入）", price: 560, deposit: 250, closeDate: "2027/01/05", eta: "2027/02 初" },
+    ];
+
+    let currentFilter = "all";
+
+    const fmt = (n) => "$" + n.toLocaleString("en-US");
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0");
+      t.classList.add("opacity-100");
+      setTimeout(() => {
+        t.classList.remove("opacity-100");
+        t.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    function renderStats() {
+      const totalDeposit = ordersData.reduce((s, o) => s + o.deposit, 0);
+      const totalCount = ordersData.reduce((s, o) => s + o.qty, 0);
+      const totalDue = ordersData.filter(o => o.unpaid).reduce((s, o) => s + (o.price * o.qty - o.deposit), 0);
+      document.getElementById("statDeposit").textContent = fmt(totalDeposit);
+      document.getElementById("statCount").textContent = totalCount;
+      document.getElementById("statDue").textContent = fmt(totalDue);
+
+      // 更新篩選按鈕數字
+      const counts = {
+        all: ordersData.length,
+        preorder: ordersData.filter(o => o.type === "preorder").length,
+        closing: ordersData.filter(o => o.type === "closing").length,
+        unpaid: ordersData.filter(o => o.unpaid).length,
+      };
+      const labels = { all: "全部", preorder: "預購商品", closing: "待結單", unpaid: "待付款" };
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const k = btn.dataset.filter;
+        btn.textContent = `${labels[k]} ${counts[k]}`;
+      });
+    }
+
+    function badgeStyle(status) {
+      if (status === "待付款") return "bg-[#EFEAE2] text-[#7B6953]";
+      if (status === "預購中") return "bg-[#EAECEF] text-[#4A4E54]";
+      if (status === "待結單") return "bg-[#E4E7EB] text-[#3F444A]";
+      return "bg-[#EEF0F2] text-[#5B6068]";
+    }
+
+    function miniMiffySvg() {
+      return `
+        <svg width="26" height="30" viewBox="0 0 60 72" fill="none">
+          <path d="M21 30C18.5 14 21 6 24.5 6C28 6 29.5 15 28 30" stroke="#7A7F87" stroke-width="3.2" stroke-linecap="round" fill="#FFFFFF"/>
+          <path d="M32 30C30.5 15 32 6 35.5 6C39 6 41.5 14 39 30" stroke="#7A7F87" stroke-width="3.2" stroke-linecap="round" fill="#FFFFFF"/>
+          <ellipse cx="30" cy="46" rx="18.5" ry="15" fill="#FFFFFF" stroke="#7A7F87" stroke-width="3.2"/>
+          <circle cx="22" cy="45" r="2.1" fill="#7A7F87"/>
+          <circle cx="38" cy="45" r="2.1" fill="#7A7F87"/>
+          <path d="M27.3 50.5L32.7 54.5M32.7 50.5L27.3 54.5" stroke="#7A7F87" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    function renderOrders() {
+      const list = document.getElementById("orderList");
+      const filtered = ordersData.filter(o => {
+        if (currentFilter === "all") return true;
+        if (currentFilter === "unpaid") return o.unpaid;
+        return o.type === currentFilter;
+      });
+      if (!filtered.length) {
+        list.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center text-sm text-[#8D929A]">這個分類目前沒有訂單</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(o => `
+        <div class="glass-card rounded-3xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs text-[#8D929A]">${o.date}</span>
+            <span class="text-[11px] font-medium px-2.5 py-1 rounded-full ${badgeStyle(o.status)}">${o.status}</span>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-16 h-16 rounded-2xl cream-card flex items-center justify-center shrink-0">
+              ${miniMiffySvg()}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-semibold text-[#2F3338] truncate">${o.name}</p>
+              <p class="text-xs text-[#7A7F87] mt-1">數量 ${o.qty} 件 · 單價 ${fmt(o.price)}</p>
+              <p class="text-[11px] text-[#8D929A] mt-0.5">已付定金 ${fmt(o.deposit)}</p>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderInstock() {
+      document.getElementById("instockGrid").innerHTML = instockData.map(item => `
+        <div class="glass-card rounded-3xl p-3.5 flex flex-col justify-between">
+          <div>
+            <div class="w-full aspect-square rounded-2xl cream-card flex items-center justify-center mb-3">
+              ${miniMiffySvg()}
+            </div>
+            <p class="text-sm font-semibold text-[#2F3338] leading-snug">${item.name}</p>
+            <p class="text-[11px] text-[#8D929A] mt-1">${item.desc}</p>
+          </div>
+          <div class="mt-3">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold text-[#4A4E54]">${fmt(item.price)}</span>
+              <span class="text-[10px] text-[#8D929A]">剩 ${item.stock} 件</span>
+            </div>
+            <button onclick="openModal('保留現貨', '${item.name}')" class="w-full py-2 rounded-xl bg-[#4A4E54] text-white text-xs font-medium active:scale-95 transition">+ 加入清單</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderPreorder() {
+      document.getElementById("preorderList").innerHTML = preorderData.map(item => `
+        <div class="glass-card rounded-3xl p-4 flex items-center gap-3.5">
+          <div class="w-16 h-16 rounded-2xl cream-card flex items-center justify-center shrink-0">
+            ${miniMiffySvg()}
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold text-[#2F3338]">${item.name}</p>
+            <p class="text-xs text-[#4A4E54] font-semibold mt-0.5">${fmt(item.price)} <span class="text-[11px] font-normal text-[#8D929A]">（定金 ${fmt(item.deposit)}）</span></p>
+            <p class="text-[11px] text-[#8D929A] mt-1">結單 ${item.closeDate} · 預計 ${item.eta}</p>
+            <button onclick="openModal('登記預購', '${item.name}')" class="mt-2.5 px-4 py-1.5 rounded-full bg-[#4A4E54] text-white text-xs font-medium active:scale-95 transition">登記預購</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 主分頁切換
+    document.querySelectorAll(".main-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".main-tab").forEach(b => {
+          b.classList.remove("tab-active");
+          b.classList.add("text-[#6B7078]");
+        });
+        btn.classList.add("tab-active");
+        btn.classList.remove("text-[#6B7078]");
+        const target = btn.dataset.tab;
+        ["orders", "instock", "preorder"].forEach(id => {
+          document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    // 狀態篩選切換
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("filter-active"));
+        btn.classList.add("filter-active");
+        currentFilter = btn.dataset.filter;
+        renderOrders();
+      });
+    });
+
+    // 更新按鈕動畫
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      const icon = document.getElementById("refreshIcon");
+      icon.classList.add("animate-spin");
+      setTimeout(() => {
+        icon.classList.remove("animate-spin");
+        showToast("已同步最新訂單狀態（模擬）");
+      }, 600);
+    });
+
+    // Modal 控制
+    const modal = document.getElementById("modalBackdrop");
+    window.openModal = (tag, title) => {
+      document.getElementById("modalTag").textContent = tag;
+      document.getElementById("modalTitle").textContent = title;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    });
+    document.getElementById("confirmOrderBtn").addEventListener("click", () => {
+      const name = document.getElementById("buyerName").value.trim() || "匿名買家";
+      const qty = document.getElementById("buyerQty").value || 1;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      showToast(`已模擬登記：${name} × ${qty} 件`);
+    });
+
+    // 初始化
+    renderStats();
+    renderOrders();
+    renderInstock();
+    renderPreorder();
+  </script>
+</body>
+</html>
