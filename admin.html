@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Miffy Select｜賣家管理後台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #E4E7EB 0%, #ECEEF1 45%, #F6F6F5 100%);
+      min-height: 100vh;
+      color: #2F3338;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 24px rgba(47, 51, 56, 0.05);
+    }
+    .cream-card {
+      background: rgba(250, 248, 245, 0.94);
+      border: 1px solid rgba(235, 231, 224, 0.92);
+    }
+    .filter-active {
+      background: #4A4E54;
+      color: #FFFFFF;
+      border-color: #4A4E54;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- 簡易密碼鎖定畫面 -->
+  <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[#E6E8EC]">
+    <div class="glass-card w-full max-w-xs rounded-3xl p-6 text-center">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-2xl cream-card flex items-center justify-center shadow-sm">
+        <svg width="32" height="38" viewBox="0 0 60 72" fill="none">
+          <path d="M21 30C18.5 14 21 6 24.5 6C28 6 29.5 15 28 30" stroke="#4A4E54" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF"/>
+          <path d="M32 30C30.5 15 32 6 35.5 6C39 6 41.5 14 39 30" stroke="#4A4E54" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF"/>
+          <ellipse cx="30" cy="46" rx="18.5" ry="15" fill="#FFFFFF" stroke="#4A4E54" stroke-width="3.2"/>
+          <circle cx="22" cy="45" r="2.1" fill="#4A4E54"/>
+          <circle cx="38" cy="45" r="2.1" fill="#4A4E54"/>
+          <path d="M27.3 50.5L32.7 54.5M32.7 50.5L27.3 54.5" stroke="#4A4E54" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="text-[11px] tracking-[0.18em] text-[#7A7F87] uppercase font-medium">Seller Admin</p>
+      <h1 class="text-lg font-bold text-[#2F3338] mt-0.5 mb-4">賣家管理後台</h1>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="輸入管理密碼（預設 1234）" class="w-full text-center tracking-[0.2em] px-4 py-3 rounded-2xl border border-[#DFE2E6] bg-white text-sm focus:outline-none focus:border-[#4A4E54] mb-3" />
+      <p id="pinError" class="text-xs text-[#A35252] mb-3 hidden">密碼錯誤，請再試一次</p>
+      <button id="unlockBtn" class="w-full py-3 rounded-2xl bg-[#4A4E54] text-white text-sm font-semibold active:scale-[0.98] transition">進入後台</button>
+    </div>
+  </div>
+
+  <!-- 主內容區 -->
+  <div id="adminApp" class="max-w-md mx-auto px-4 pt-5 hidden">
+
+    <!-- 頂部品牌列 -->
+    <header class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl cream-card flex items-center justify-center shadow-sm">
+          <svg width="26" height="32" viewBox="0 0 60 72" fill="none">
+            <path d="M21 30C18.5 14 21 6 24.5 6C28 6 29.5 15 28 30" stroke="#4A4E54" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF"/>
+            <path d="M32 30C30.5 15 32 6 35.5 6C39 6 41.5 14 39 30" stroke="#4A4E54" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF"/>
+            <ellipse cx="30" cy="46" rx="18.5" ry="15" fill="#FFFFFF" stroke="#4A4E54" stroke-width="3.2"/>
+            <circle cx="22" cy="45" r="2.1" fill="#4A4E54"/>
+            <circle cx="38" cy="45" r="2.1" fill="#4A4E54"/>
+            <path d="M27.3 50.5L32.7 54.5M32.7 50.5L27.3 54.5" stroke="#4A4E54" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-[11px] tracking-[0.16em] text-[#7A7F87] uppercase font-medium">Miffy Select</p>
+          <h1 class="text-lg font-bold text-[#2F3338]">賣家管理後台</h1>
+        </div>
+      </div>
+
+      <button id="openAddBtn" class="bg-[#4A4E54] text-white px-3.5 py-2 rounded-full text-xs font-semibold shadow-sm active:scale-95 transition">
+        + 新增訂單
+      </button>
+    </header>
+
+    <!-- 數據總覽 2x2 -->
+    <section class="grid grid-cols-2 gap-3 mb-4">
+      <div class="glass-card rounded-3xl p-4">
+        <p class="text-[11px] text-[#7A7F87] mb-1">總訂單金額</p>
+        <p id="statTotal" class="text-2xl font-bold text-[#2F3338]">$0</p>
+        <p id="statOrdersCount" class="text-[11px] text-[#8D929A] mt-0.5">共 0 筆訂單</p>
+      </div>
+      <div class="cream-card rounded-3xl p-4 shadow-sm">
+        <p class="text-[11px] text-[#7A7F87] mb-1">已收定金</p>
+        <p id="statDeposit" class="text-2xl font-bold text-[#4A4E54]">$0</p>
+        <p class="text-[11px] text-[#8D929A] mt-0.5">累計已入帳</p>
+      </div>
+      <div class="glass-card rounded-3xl p-4">
+        <p class="text-[11px] text-[#7A7F87] mb-1">待收尾款</p>
+        <p id="statBalance" class="text-2xl font-bold text-[#7B6953]">$0</p>
+        <p class="text-[11px] text-[#8D929A] mt-0.5">尚未收齊款項</p>
+      </div>
+      <div class="glass-card rounded-3xl p-4">
+        <p class="text-[11px] text-[#7A7F87] mb-1">待出貨筆數</p>
+        <p id="statReady" class="text-2xl font-bold text-[#4A4E54]">0</p>
+        <p class="text-[11px] text-[#8D929A] mt-0.5">可安排寄出</p>
+      </div>
+    </section>
+
+    <!-- 搜尋框 -->
+    <div class="mb-3">
+      <input id="searchInput" type="text" placeholder="搜尋買家暱稱或商品名稱..." class="w-full px-4 py-2.5 rounded-2xl glass-card text-sm text-[#2F3338] placeholder-[#9AA0A8] focus:outline-none" />
+    </div>
+
+    <!-- 狀態篩選 -->
+    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">
+      <button data-filter="all" class="filter-btn filter-active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/80 bg-white/70 transition">全部</button>
+      <button data-filter="待付款" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/80 bg-white/70 text-[#5C6168] transition">待付款</button>
+      <button data-filter="待結單" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/80 bg-white/70 text-[#5C6168] transition">待結單</button>
+      <button data-filter="預購中" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/80 bg-white/70 text-[#5C6168] transition">預購中</button>
+      <button data-filter="待出貨" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/80 bg-white/70 text-[#5C6168] transition">待出貨</button>
+      <button data-filter="已完成" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/80 bg-white/70 text-[#5C6168] transition">已完成</button>
+    </div>
+
+    <!-- 訂單管理列表 -->
+    <section id="orderList" class="space-y-3"></section>
+
+    <!-- 底部操作列 -->
+    <div class="mt-6 flex items-center justify-center gap-4 text-[11px] text-[#8D929A]">
+      <a href="./index.html" class="underline hover:text-[#4A4E54]">前往客人版前台</a>
+      <span>·</span>
+      <button id="resetDemoBtn" class="underline hover:text-[#4A4E54]">重置範例資料</button>
+      <span>·</span>
+      <button id="lockBtn" class="underline hover:text-[#4A4E54]">鎖定後台</button>
+    </div>
+
+    <p class="text-center text-[10px] text-[#A0A5AC] mt-3">資料暫存於此瀏覽器 localStorage（單機雛形版）</p>
+  </div>
+
+  <!-- 新增 / 編輯訂單 Modal -->
+  <div id="orderModal" class="fixed inset-0 bg-black/30 backdrop-blur-[2px] hidden items-end sm:items-center justify-center z-50 p-4">
+    <div class="bg-[#F9F9F8] w-full max-w-sm rounded-3xl p-5 shadow-xl relative max-h-[90vh] overflow-y-auto">
+      <button id="closeModalBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#EAECEF] text-[#4A4E54] flex items-center justify-center text-sm font-bold">✕</button>
+      <h2 id="modalTitle" class="text-base font-bold text-[#2F3338] mb-3 pr-8">新增訂單</h2>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-[#6B7078] mb-1">買家暱稱（LINE / Threads）</label>
+          <input id="fBuyer" type="text" placeholder="例如：小兔控、Find_marsh" class="w-full px-3.5 py-2.5 rounded-2xl border border-[#DFE2E6] bg-white text-sm focus:outline-none focus:border-[#4A4E54]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#6B7078] mb-1">商品名稱</label>
+          <input id="fItem" type="text" placeholder="例如：Miffy 柔霧灰毛絨吊飾" class="w-full px-3.5 py-2.5 rounded-2xl border border-[#DFE2E6] bg-white text-sm focus:outline-none focus:border-[#4A4E54]" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-[#6B7078] mb-1">數量</label>
+            <input id="fQty" type="number" min="1" value="1" class="w-full px-3.5 py-2.5 rounded-2xl border border-[#DFE2E6] bg-white text-sm focus:outline-none focus:border-[#4A4E54]" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#6B7078] mb-1">單價 ($)</label>
+            <input id="fPrice" type="number" min="0" value="0" class="w-full px-3.5 py-2.5 rounded-2xl border border-[#DFE2E6] bg-white text-sm focus:outline-none focus:border-[#4A4E54]" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-[#6B7078] mb-1">已收定金 ($)</label>
+            <input id="fDeposit" type="number" min="0" value="0" class="w-full px-3.5 py-2.5 rounded-2xl border border-[#DFE2E6] bg-white text-sm focus:outline-none focus:border-[#4A4E54]" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#6B7078] mb-1">訂單狀態</label>
+            <select id="fStatus" class="w-full px-3 py-2.5 rounded-2xl border border-[#DFE2E6] bg-white text-sm focus:outline-none focus:border-[#4A4E54]">
+              <option value="待付款">待付款</option>
+              <option value="待結單">待結單</option>
+              <option value="預購中">預購中</option>
+              <option value="待出貨">待出貨</option>
+              <option value="已完成">已完成</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-[#6B7078] mb-1">備註（選填）</label>
+          <input id="fNote" type="text" placeholder="例如：賣貨便／面交／匯款後五碼" class="w-full px-3.5 py-2.5 rounded-2xl border border-[#DFE2E6] bg-white text-sm focus:outline-none focus:border-[#4A4E54]" />
+        </div>
+        <button id="saveOrderBtn" class="w-full py-3 rounded-2xl bg-[#4A4E54] text-white text-sm font-semibold active:scale-[0.98] transition">儲存訂單</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕提示 Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#2F3338] text-white text-xs px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition duration-300 z-50"></div>
+
+  <script>
+    const STORAGE_KEY = "miffy_select_admin_orders_v1";
+    const ADMIN_PIN = "1234";
+    const STATUS_LIST = ["待付款", "待結單", "預購中", "待出貨", "已完成"];
+
+    const DEFAULT_ORDERS = [
+      { id: 101, date: "2026/12/19", buyer: "Chien", item: "Miffy 柔霧灰毛絨吊飾", qty: 1, price: 480, deposit: 200, status: "待出貨", note: "賣貨便" },
+      { id: 102, date: "2026/12/15", buyer: "Mina", item: "Miffy 70週年陶瓷馬克杯（米白）", qty: 1, price: 650, deposit: 300, status: "預購中", note: "後五碼 88214" },
+      { id: 103, date: "2026/12/12", buyer: "Yu", item: "Miffy 2015 Dream Tomica 復刻車", qty: 1, price: 520, deposit: 0, status: "待付款", note: "已傳匯款資訊" },
+      { id: 104, date: "2026/12/10", buyer: "Hana", item: "Miffy 二代鍵帽盲盒（單抽）", qty: 2, price: 290, deposit: 290, status: "待結單", note: "台南面交" }
+    ];
+
+    let orders = loadOrders();
+    let currentFilter = "all";
+    let editingId = null;
+
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [...DEFAULT_ORDERS];
+      } catch {
+        return [...DEFAULT_ORDERS];
+      }
+    }
+
+    function saveOrders() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+    }
+
+    const fmt = (n) => "$" + Number(n || 0).toLocaleString("en-US");
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0");
+      t.classList.add("opacity-100");
+      setTimeout(() => {
+        t.classList.remove("opacity-100");
+        t.classList.add("opacity-0");
+      }, 2000);
+    }
+
+    function badgeStyle(status) {
+      if (status === "待付款") return "bg-[#EFEAE2] text-[#7B6953]";
+      if (status === "待結單") return "bg-[#E4E7EB] text-[#3F444A]";
+      if (status === "預購中") return "bg-[#EAECEF] text-[#4A4E54]";
+      if (status === "待出貨") return "bg-[#E3EBE6] text-[#3D5E4C]";
+      return "bg-[#EEF0F2] text-[#8D929A]";
+    }
+
+    function renderStats() {
+      const totalAmt = orders.reduce((s, o) => s + o.qty * o.price, 0);
+      const totalDep = orders.reduce((s, o) => s + Number(o.deposit || 0), 0);
+      const totalBal = orders.reduce((s, o) => {
+        if (o.status === "已完成") return s;
+        return s + Math.max(0, o.qty * o.price - Number(o.deposit || 0));
+      }, 0);
+      const readyCount = orders.filter(o => o.status === "待出貨").length;
+
+      document.getElementById("statTotal").textContent = fmt(totalAmt);
+      document.getElementById("statOrdersCount").textContent = `共 ${orders.length} 筆訂單`;
+      document.getElementById("statDeposit").textContent = fmt(totalDep);
+      document.getElementById("statBalance").textContent = fmt(totalBal);
+      document.getElementById("statReady").textContent = readyCount;
+    }
+
+    function renderList() {
+      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = orders.filter(o => {
+        const matchStatus = currentFilter === "all" || o.status === currentFilter;
+        const matchKw = !kw || o.buyer.toLowerCase().includes(kw) || o.item.toLowerCase().includes(kw) || (o.note || "").toLowerCase().includes(kw);
+        return matchStatus && matchKw;
+      });
+
+      const container = document.getElementById("orderList");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center text-sm text-[#8D929A]">沒有符合條件的訂單</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(o => {
+        const subtotal = o.qty * o.price;
+        const balance = Math.max(0, subtotal - Number(o.deposit || 0));
+        return `
+          <div class="glass-card rounded-3xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xs font-bold text-[#2F3338] truncate">${o.buyer}</span>
+                <span class="text-[11px] text-[#9AA0A8]">${o.date}</span>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full shrink-0 ${badgeStyle(o.status)}">${o.status}</span>
+            </div>
+
+            <p class="text-sm font-semibold text-[#2F3338]">${o.item}</p>
+            <p class="text-xs text-[#6B7078] mt-1">
+              ${o.qty} 件 × ${fmt(o.price)} = <span class="font-semibold text-[#2F3338]">${fmt(subtotal)}</span>
+            </p>
+            <p class="text-[11px] text-[#8D929A] mt-0.5">
+              已付定金 ${fmt(o.deposit)} · 尾款 ${fmt(balance)} ${o.note ? `· ${o.note}` : ""}
+            </p>
+
+            <div class="mt-3 pt-3 border-t border-[#ECEEF1] flex items-center justify-between gap-2">
+              <select onchange="changeStatus(${o.id}, this.value)" class="px-2.5 py-1.5 rounded-xl border border-[#DFE2E6] bg-white text-xs text-[#4A4E54] focus:outline-none">
+                ${STATUS_LIST.map(st => `<option value="${st}" ${st === o.status ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openEdit(${o.id})" class="px-3 py-1.5 rounded-xl bg-[#EAECEF] text-[#4A4E54] text-xs font-medium active:scale-95 transition">編輯</button>
+                <button onclick="deleteOrder(${o.id})" class="px-3 py-1.5 rounded-xl bg-[#F4EBEB] text-[#965353] text-xs font-medium active:scale-95 transition">刪除</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderStats();
+      renderList();
+    }
+
+    window.changeStatus = (id, newStatus) => {
+      const target = orders.find(o => o.id === id);
+      if (!target) return;
+      target.status = newStatus;
+      saveOrders();
+      renderAll();
+      showToast(`已改為「${newStatus}」`);
+    };
+
+    window.deleteOrder = (id) => {
+      if (!confirm("確定要刪除這筆訂單嗎？")) return;
+      orders = orders.filter(o => o.id !== id);
+      saveOrders();
+      renderAll();
+      showToast("已刪除訂單");
+    };
+
+    const modal = document.getElementById("orderModal");
+    window.openEdit = (id) => {
+      const o = orders.find(x => x.id === id);
+      if (!o) return;
+      editingId = id;
+      document.getElementById("modalTitle").textContent = "編輯訂單";
+      document.getElementById("fBuyer").value = o.buyer;
+      document.getElementById("fItem").value = o.item;
+      document.getElementById("fQty").value = o.qty;
+      document.getElementById("fPrice").value = o.price;
+      document.getElementById("fDeposit").value = o.deposit;
+      document.getElementById("fStatus").value = o.status;
+      document.getElementById("fNote").value = o.note || "";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    document.getElementById("openAddBtn").addEventListener("click", () => {
+      editingId = null;
+      document.getElementById("modalTitle").textContent = "新增訂單";
+      document.getElementById("fBuyer").value = "";
+      document.getElementById("fItem").value = "";
+      document.getElementById("fQty").value = 1;
+      document.getElementById("fPrice").value = 0;
+      document.getElementById("fDeposit").value = 0;
+      document.getElementById("fStatus").value = "待付款";
+      document.getElementById("fNote").value = "";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    });
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    document.getElementById("saveOrderBtn").addEventListener("click", () => {
+      const buyer = document.getElementById("fBuyer").value.trim() || "未命名買家";
+      const item = document.getElementById("fItem").value.trim() || "未填寫商品";
+      const qty = Math.max(1, Number(document.getElementById("fQty").value) || 1);
+      const price = Math.max(0, Number(document.getElementById("fPrice").value) || 0);
+      const deposit = Math.max(0, Number(document.getElementById("fDeposit").value) || 0);
+      const status = document.getElementById("fStatus").value;
+      const note = document.getElementById("fNote").value.trim();
+
+      if (editingId) {
+        const o = orders.find(x => x.id === editingId);
+        if (o) Object.assign(o, { buyer, item, qty, price, deposit, status, note });
+        showToast("已更新訂單");
+      } else {
+        const today = new Date();
+        const dateStr = `${today.getFullYear()}/${String(today.getMonth()+1).padStart(2,"0")}/${String(today.getDate()).padStart(2,"0")}`;
+        orders.unshift({ id: Date.now(), date: dateStr, buyer, item, qty, price, deposit, status, note });
+        showToast("已新增訂單");
+      }
+      saveOrders();
+      renderAll();
+      closeModal();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("filter-active"));
+        btn.classList.add("filter-active");
+        currentFilter = btn.dataset.filter;
+        renderList();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderList);
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      if (!confirm("確定要把後台還原成預設範例資料嗎？")) return;
+      orders = [...DEFAULT_ORDERS];
+      saveOrders();
+      renderAll();
+      showToast("已還原範例資料");
+    });
+
+    // 簡易解鎖
+    function unlock() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("adminApp").classList.remove("hidden");
+        document.getElementById("pinError").classList.add("hidden");
+        renderAll();
+      } else {
+        document.getElementById("pinError").classList.remove("hidden");
+      }
+    }
+    document.getElementById("unlockBtn").addEventListener("click", unlock);
+    document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") unlock(); });
+    document.getElementById("lockBtn").addEventListener("click", () => {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("adminApp").classList.add("hidden");
+      document.getElementById("lockScreen").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
+
