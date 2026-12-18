@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Miffy Select｜賣家管理後台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #E6E8EC 0%, #EFF1F4 45%, #F6F6F5 100%);
+      min-height: 100vh;
+      color: #2F3338;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 24px rgba(47, 51, 56, 0.05);
+    }
+    .cream-card {
+      background: rgba(250, 248, 245, 0.94);
+      border: 1px solid rgba(235, 231, 224, 0.9);
+    }
+    .filter-active {
+      background: #4A4E54;
+      color: #FFFFFF;
+      border-color: #4A4E54;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-14">
+
+  <!-- 簡易密碼鎖定遮罩 -->
+  <div id="lockScreen" class="fixed inset-0 bg-[#EAECEF] flex items-center justify-center p-4 z-50">
+    <div class="glass-card w-full max-w-xs rounded-3xl p-6 text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl cream-card flex items-center justify-center mb-3 shadow-sm">
+        <svg width="32" height="38" viewBox="0 0 60 72" fill="none">
+          <path d="M21 30C18.5 14 21 6 24.5 6C28 6 29.5 15 28 30" stroke="#4A4E54" stroke-width="3.2" stroke-linecap="round" fill="#FFFFFF"/>
+          <path d="M32 30C30.5 15 32 6 35.5 6C39 6 41.5 14 39 30" stroke="#4A4E54" stroke-width="3.2" stroke-linecap="round" fill="#FFFFFF"/>
+          <ellipse cx="30" cy="46" rx="18.5" ry="15" fill="#FFFFFF" stroke="#4A4E54" stroke-width="3.2"/>
+          <circle cx="22" cy="45" r="2.1" fill="#4A4E54"/>
+          <circle cx="38" cy="45" r="2.1" fill="#4A4E54"/>
+          <path d="M27.3 50.5L32.7 54.5M32.7 50.5L27.3 54.5" stroke="#4A4E54" stroke-width="2.4" stroke-linecap="round"/>
